@@ -54,9 +54,9 @@ internal static class FixationGlyph {
         }
 
 
-        PartDraggingInputMode drag = (PartDraggingInputMode)mode;
+        patch_PartDraggingInputMode drag = (patch_PartDraggingInputMode)mode;
 
-        if (((List<PartDraggingInputMode.DraggedPart>)typeof(PartDraggingInputMode).GetField("draggedParts", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(drag)).Any((d) => d.part == part))
+        if (drag.draggedParts.Any((d)=> d.part == part))
         {
             // we are dragging, and this part is in it.
             goto FixationDrawing;
